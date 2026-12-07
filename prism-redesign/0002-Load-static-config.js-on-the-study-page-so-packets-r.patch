@@ -1,0 +1,43 @@
+From f1a505c21932485baf7bf70689a1eaea174f05d2 Mon Sep 17 00:00:00 2001
+From: Arena Agent <agent@arena.ai>
+Date: Mon, 7 Dec 2026 09:17:46 +0000
+Subject: [PATCH 2/2] Load static-config.js on the study page so packets
+ resolve on a static host
+
+Without it study.js asks /api/events on GitHub Pages/Vercel and fails with
+HTTP 404. Also give study rows a labelled group marker and legible publisher
+line.
+---
+ web/study.html | 1 +
+ web/style.css  | 3 ++-
+ 2 files changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/web/study.html b/web/study.html
+index 683c148..3fc2d42 100644
+--- a/web/study.html
++++ b/web/study.html
+@@ -9,6 +9,7 @@
+ <link rel="preload" href="fonts/noto-serif-thai-thai-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+ <link rel="stylesheet" href="style.css">
+ <script src="prefs.js"></script>
++<script src="static-config.js"></script>
+ </head>
+ <body class="study-page">
+ <a class="skip" href="#study">ข้ามไปยังแบบทดลอง</a>
+diff --git a/web/style.css b/web/style.css
+index a5082a1..dcd7306 100644
+--- a/web/style.css
++++ b/web/style.css
+@@ -792,7 +792,8 @@ body.has-ticker .colophon { padding-bottom: 3.6rem; }
+ .study-list { display: flex; flex-direction: column; gap: 0.5rem; }
+ .study-row { padding: 0.55rem 0; border-top: var(--rule-w) solid var(--rule); display: flex; flex-direction: column; gap: 0.15rem; }
+ .study-row strong { font-family: var(--font-serif); font-size: 0.92rem; font-weight: 600; color: var(--ink); line-height: 1.6; }
+-.study-row span, .study-row small { font-size: 0.74rem; color: var(--muted); }
++.study-row small { display: block; margin-top: 0.35rem; font-size: 0.68rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--accent); }
++.study-row span { font-size: 0.74rem; color: var(--muted); }
+ .study-row p { font-size: 0.82rem; line-height: 1.7; }
+ .study-form { display: flex; flex-direction: column; gap: 0.8rem; margin-top: 1.1rem; }
+ .study-form > label:not(.check) { display: flex; flex-direction: column; gap: 0.3rem; font-size: 0.78rem; font-weight: 600; color: var(--muted); }
+-- 
+2.39.5
+
