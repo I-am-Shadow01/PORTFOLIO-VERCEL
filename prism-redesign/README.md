@@ -4,12 +4,28 @@ Branch: `ui/edition`, cut from `main` at `20b7d59`.
 Commits: `be75619` (redesign) and `f1a505c` (static study-page fix).
 Nothing is merged or deployed; `main` is untouched.
 
-**Push blocked:** this sandbox's GitHub token is read-only. `git ls-remote` (read)
-works, `git push` and `gh api .../git/blobs -X POST` both return 403
-("Resource not accessible by integration"). Apply the patches below on a machine
-with write access, or reconnect GitHub with a write-scoped token.
+**Push blocked from this sandbox:** the GitHub token only reaches repos that
+Arena was granted for this session (`PORTFOLIO-VERCEL` pushes fine). Against
+PRISM every write path — branch `ui/edition`, an existing remote branch, a tag,
+and `gh api …/git/blobs -X POST` — returns 403, while reads (`ls-remote`,
+`gh api repo`) succeed and report `push: true`. So the block is the token/App
+scope, not branch protection or repo permissions.
 
-## Apply
+## Getting it into PRISM
+
+### Option A — clone the bundle (keeps commit identity, one command)
+
+`prism-ui-edition.bundle` is a complete `ui/edition` history (971 KB, verified by
+cloning it back). From any machine that can push to PRISM:
+
+```bash
+git clone https://github.com/I-am-Shadow01/PRISM.git prism && cd prism
+git fetch /path/to/prism-ui-edition.bundle 'refs/heads/*:refs/heads/*'
+git checkout ui/edition          # f1a505c, already based on main 20b7d59
+git push -u origin ui/edition
+```
+
+### Option B — apply the patches
 
 ```bash
 git checkout -b ui/edition 20b7d59
@@ -17,7 +33,8 @@ git am 0001-*.patch 0002-*.patch
 git push -u origin ui/edition
 ```
 
-Both patches touch only `web/`.
+Both patches touch only `web/`. `0001` carries the 14 `.woff2` files as binary
+diffs (17 `GIT binary patch` blocks), so no LFS is needed.
 
 ## What changed
 
